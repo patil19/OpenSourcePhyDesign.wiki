@@ -33,6 +33,6 @@ This analyzes signals after each steps so that we don't have any surprises at fi
 
 **eSim**: Open source schematic editor tool.
 
-![Open Source Tool](C:\Users\Ashish\Downloads\RISC-V SOC Physical Design Workshop\images\image28.png)
+![Open Source EDA Tools](file:///C:/Users/Ashish/Downloads/RISC-V%20SOC%20Physical%20Design%20Workshop/images/image28.png)
 
 
