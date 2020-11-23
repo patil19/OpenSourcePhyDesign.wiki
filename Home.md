@@ -63,19 +63,13 @@ List of Tools installed:
 
 Type below command
 
-`git clone https://github.com/kunalg123/vsdflow.git`
-
-`cd vsdflow`
-
-`mkdir my_picorv32`
-
-`cd my_picorv32`
-
-`mkdir source synthesis layout`
-
-`cp ~/vsdflow/verilog/picorv32.v source/.`
-
-`qflow gui &`
+> `git clone https://github.com/kunalg123/vsdflow.git`
+> `cd vsdflow`
+> `mkdir my_picorv32`
+> `cd my_picorv32`
+> `mkdir source synthesis layout`
+> `cp ~/vsdflow/verilog/picorv32.v source/.`
+> `qflow gui &`
 
 ![Start Qflow GUI](https://user-images.githubusercontent.com/40173944/99911626-06a53780-2cf6-11eb-8a7d-75e85926f3a4.png)
 
