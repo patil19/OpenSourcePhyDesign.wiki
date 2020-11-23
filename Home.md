@@ -79,10 +79,11 @@ qflow gui &
 ![Start Qflow GUI](https://user-images.githubusercontent.com/40173944/99911626-06a53780-2cf6-11eb-8a7d-75e85926f3a4.png)
 
 Select below options in gui:
-> Technology = osu018
-> Verilog source file : picorv32.v
-> Verilog module : picorv32
-> Click on Set Stop
+
+	Technology = osu018
+	Verilog source file : picorv32.v
+	Verilog module : picorv32
+	Click on Set Stop
 
 Then run labs till synthesis.
 Confirm if the % ratio of flipflop/total logic is 12-13.99% in the synthesis log file.
@@ -98,14 +99,15 @@ qflow gui &
 ```
 
 Placement setting:
+
 	Initial density: 0.7
 	Rest as default
 
 ![Placement Settings](https://user-images.githubusercontent.com/40173944/99912203-e5454b00-2cf7-11eb-9638-d69b44abd464.png)
 
 Arrange pin:
-	Click auto group to group all vector pins togeather.
-        Then Arrange pins as in image below but don't specify too many constraints so as to have some relaxed placement:
+1. Click auto group to group all vector pins togeather.
+2. Then Arrange pins as in image below but don't specify too many constraints so as to have some relaxed placement:
 
 ![picorv32 SOC](https://user-images.githubusercontent.com/40173944/99913603-da3eea80-2cf8-11eb-8d3b-c68b3157387f.png)
 
@@ -208,9 +210,13 @@ This will generate layout for the tcl file provided.
 
 
 To create labels on layout select the point on layout where label is placed and then in tkcon window type:
-	```label labelName```
+```
+label labelName
+```
 Then on layout you can modify or create routing and then save the layout:
-	```save layName.mag```
+```
+save layName.mag
+```
 
 Now we want to run a post layout simulation to verify if the output waveform from layout drawn matched with the pre layout sim results.
 
@@ -238,13 +244,15 @@ ngspice 1 -> plot out in
 ```
 What is the value of X0 at intersection rising & falling waveform and intersection of horizontal blue line? Ans: around 1.58ns and 2.27ns respectively
 
+![Qflow Routing](https://user-images.githubusercontent.com/40173944/99954989-e1f7a100-2d83-11eb-9838-09414e478ab2.png)
+
 
 # Lab Day 4 STA (Static Timing Analysis):
 
 Type below commands:
-
-`/usr/local/share/qflow/tech/osu018/osu018_stdcells.lib`
-
+```
+/usr/local/share/qflow/tech/osu018/osu018_stdcells.lib
+```
 ![OSU018 Std Lib Models](https://user-images.githubusercontent.com/40173944/99917061-437d2880-2d0e-11eb-88a3-adc7afd25fa6.PNG)
 
 Here you can find values for your STA from the lib file.
