@@ -189,8 +189,8 @@ What is the rise delay? Ans: 76 ps
 
 Type below commands
 
-cd ngspice_labs
-magic -T min2.tech
+`cd ngspice_labs`
+`magic -T min2.tech`
 This will open magic layout window and tkcon window
 
 Go to tkcon window and type below command
@@ -203,15 +203,15 @@ This will generate layout for the tcl file provided.
 
 
 To create labels on layout select the point on layout where label is placed and then in tkcon window type:
-	label labelName
+	`label labelName`
 Then on layout you can modify or create routing and then save the layout:
-	save layName.mag
+	`save layName.mag`
 
 Now we want to run a post layout simulation to verify if the output waveform from layout drawn matched with the pre layout sim results.
 
 For that first we extract parasitics using “extract all” cmd. Then we extract the netlist from layout using “ext2spice” cmd on tkcon window:
-extract all
-ext2spice
+`extract all`
+`ext2spice`
 
 ![Extract post layout netlist from Magic tool](https://user-images.githubusercontent.com/40173944/99911810-196c3c00-2cf7-11eb-97eb-3daedce97380.png)
 
@@ -225,10 +225,10 @@ Also if there are two grounds gnd and gnd! , so since they both are same we shou
 
 Now you can run the spice simulation (ngspice) on this post layout spice file generated and verify the output waveform.
 
-ngspice fn_postlayout.spice
-ngspice 1 -> run
-ngspice 1 -> setplot tran1
-ngspice 1 -> plot out in
+`ngspice fn_postlayout.spice`
+`ngspice 1 -> run`
+`ngspice 1 -> setplot tran1`
+`ngspice 1 -> plot out in`
 
 What is the value of X0 at intersection rising & falling waveform and intersection of horizontal blue line? Ans: around 1.58ns and 2.27ns respectively
 
@@ -237,47 +237,53 @@ What is the value of X0 at intersection rising & falling waveform and intersecti
 
 Type below commands:
 
-/usr/local/share/qflow/tech/osu018/osu018_stdcells.lib
+`/usr/local/share/qflow/tech/osu018/osu018_stdcells.lib`
+
 ![OSU018 Std Lib Models](https://user-images.githubusercontent.com/40173944/99917061-437d2880-2d0e-11eb-88a3-adc7afd25fa6.PNG)
 
 Here you can find values for your STA from the lib file.
 
 Type below command
 
-cd vsdflow/my_picorv32
-leafpad picorv32.sdc
+`cd vsdflow/my_picorv32`
+`leafpad picorv32.sdc`
+
 Type below lines in the file picorv32.sdc file which you have just opened above
 
-create_clock -name clk -period 2.5 -waveform {0 1.25} [get_ports clk]
+`create_clock -name clk -period 2.5 -waveform {0 1.25} [get_ports clk]`
+
 Save and close the above file
 
 Now type below command
 
-leafpad prelayout_sta.conf
+`leafpad prelayout_sta.conf`
+
 Type below lines in prelayout_sta.conf file which you have just opened above
 
-read_liberty /usr/local/share/qflow/tech/osu018/osu018_stdcells.lib
-read_verilog synthesis/picorv32.rtlnopwr.v
-link_design picorv32
-read_sdc picorv32.sdc
-report_checks
+`read_liberty /usr/local/share/qflow/tech/osu018/osu018_stdcells.lib`
+`read_verilog synthesis/picorv32.rtlnopwr.v`
+`link_design picorv32`
+`read_sdc picorv32.sdc`
+`report_checks`
+
 Save and close the above file
 
 Now type below command
 
-sta prelayout_sta.conf
+`sta prelayout_sta.conf`
+
 What is the SLACK value you see? Ans: around -0.56ns
 
 ![Prelayout STA](https://user-images.githubusercontent.com/40173944/99911834-3b65be80-2cf7-11eb-88a1-05fa61fb72f3.png)
 
 To get the values upto 4 decimals use following cmd:
 
-report_checks -digits 4
+`report_checks -digits 4`
 
 Type below command in terminal to get STA after clock propogation:
 
-set_propagated_clock [all_clocks]
-report_checks
+`set_propagated_clock [all_clocks]`
+`report_checks`
 
 What is the SLACK value after clock propagation ? Ans: around -0.68ns
 
@@ -294,10 +300,42 @@ Hint - Look in the same report for the line "clock clk (rise edge)"
 
 Type below command
 
-report_checks -path_delay min -digits 4
+`report_checks -path_delay min -digits 4`
 
 What is library hold time and hold slack? Ans: -9.4ps and 222.5ps respectively
 
-# Lab Day 5 Routing using qflow:
+# Lab Day 5 Routing using qflow &  pre and post layout STA:
+
+![Qflow Routing](https://user-images.githubusercontent.com/40173944/99913651-1c682c00-2cf9-11eb-8a17-db13ed606209.png)
+
+Open terminal and type below commands
+
+`cd vsdflow/my_picorv32`
+`qflow route picorv32`
+
+![Routing of picorv32](https://user-images.githubusercontent.com/40173944/99938337-deeeb780-2d67-11eb-843b-906707898230.png)
+
+Now perform pre and post layout STA:
+
+`qflow sta picorv32`
+`qflow backanno picorv32`
+`leafpad log/sta.log`
+
+In STA log you will find the prelayout clock frequency: 315 MHz
+![Pre Layout STA log](https://user-images.githubusercontent.com/40173944/99911751-c3979400-2cf6-11eb-979d-69feb2b3471c.png)
+
+Now if you look in post_sta log file
+
+``leafpad log/post_sta.log``
+
+![Post layout STA log](https://user-images.githubusercontent.com/40173944/99911802-0ce7e380-2cf7-11eb-9184-389f60f85385.png)
+
+You will get the post layout clock frequency: 297 MHz
+
+So the post to pre layout clock freq difference is 18 MHz, this is because of the paracitics added after routing.
 
 
+
+## Acknowledgement
+
+Kunal Ghosh, Co-founder (VSD Corp. Pvt. Ltd)
